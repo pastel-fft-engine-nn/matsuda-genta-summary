@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TJ DATA｜Travis Japan & 松田元太</title>
+<style>
+:root {
+  --ink: #17243a;
+  --muted: #667085;
+  --line: #d9e2ec;
+  --blue: #2f6f9f;
+  --blue-dark: #1f4f78;
+  --sky: #eaf4fb;
+  --cream: #fff8e8;
+  --gold: #c69335;
+  --paper: #f5f8fb;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  background: #fff;
+  border-bottom: 1px solid #cfdeea;
+  padding: 18px max(20px, 50vw - 620px);
+  display: flex; justify-content: space-between; align-items: center;
+  box-shadow: 0 2px 12px #264b6810;
+}
+.brand { display: flex; align-items: center; gap: 11px; }
+.brand-mark {
+  width: 34px; height: 34px;
+  background: linear-gradient(145deg, #2f6f9f, #86b9d7);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 10px #2f6f9f30;
+}
+.brand-name { font-size: 17px; font-weight: 800; letter-spacing: .13em; }
+.brand-sub { font-size: 10px; color: var(--muted); margin-top: 2px; }
+.layout {
+  width: min(1240px, 100%);
+  margin: 0 auto;
+  padding: 38px 24px 60px;
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 34px;
+}
+.sidebar { position: sticky; top: 92px; align-self: start; }
+.eyebrow, .kicker {
+  color: var(--blue);
+  font-size: 11px; font-weight: 800; letter-spacing: .13em;
+  display: flex; align-items: center; gap: 6px;
+}
+.sidebar h1 {
+  font-family: Georgia, "Yu Mincho", serif;
+  font-size: 32px; font-weight: 400; letter-spacing: -.04em;
+  margin: 18px 0 14px; line-height: 1.35;
+}
+.collection-card {
+  background: linear-gradient(135deg, #fff8e8, #fff);
+  border: 1px solid #ecdba9;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 28px;
+  box-shadow: 0 8px 20px #bd94431c;
+}
+.card-label {
+  color: #a47521; font-size: 10px; font-weight: 800; letter-spacing: .12em; margin-bottom: 7px; display: block;
+}
+.collection-card strong { font-size: 19px; }
+.collection-card strong b { color: #b37a18; font-size: 28px; margin: 0 3px; }
+.side-note {
+  background: #fffaf0; border-left: 4px solid #e1bd65;
+  border-radius: 0 10px 10px 0; padding: 12px 13px; margin-top: 22px; color: #746340;
+}
+.feed-head {
+  display: flex; justify-content: space-between; align-items: end;
+  border-bottom: 1px solid #cfdeea; padding-bottom: 18px;
+}
+.feed-head h2 {
+  font-family: Georgia, "Yu Mincho", serif;
+  font-size: 27px; font-weight: 400; margin: 7px 0 3px;
+}
+.result-copy { color: var(--muted); font-size: 12px; margin: 0; }
+.result-copy b { color: var(--blue-dark); font-size: 16px; }
+.search-box {
+  display: flex; align-items: center; gap: 9px;
+  height: 48px; min-width: 280px;
+  background: #fff; border: 1px solid #c7d8e6; border-radius: 10px; padding: 0 12px;
+}
+.search-box input { border: 0; outline: 0; width: 100%; font-size: 13px; }
+.tabs {
+  display: flex; gap: 7px; padding: 18px 0 12px; border-bottom: 1px solid #d9e2ec;
+}
+.tabs button {
+  background: #fff; border: 1px solid #c7d8e6; border-radius: 9px;
+  min-height: 44px; padding: 8px 14px; font-size: 12px; font-weight: 800; color: #637487;
+}
+.tabs button.active { background: var(--blue-dark); border-color: var(--blue-dark); color: #fff; }
+.story {
+  background: #fff; border: 1px solid #d7e2ea; border-radius: 14px;
+  padding: 18px; margin-bottom: 14px;
+  display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 17px;
+  box-shadow: 0 4px 12px #294c6410;
+}
+.story-date {
+  color: var(--blue); font-size: 13px; font-weight: 800;
+  border-right: 1px solid #e3ebf0; padding-right: 13px;
+}
+.story-date small { display: block; color: #8998a6; font-size: 11px; font-weight: 500; margin-top: 5px; }
+.type-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 5px 8px; border-radius: 99px; font-weight: 800; font-size: 11px;
+  background: #e9f4fb; color: #2d6d99;
+}
+.type-tag.photo { background: #fff3d9; color: #a8751f; }
+.type-tag.video { background: #f0eafd; color: #7250a5; }
+.subject-tag { background: #f1f4f6; color: #647484; padding: 5px 8px; border-radius: 99px; font-size: 11px; font-weight: 800; }
+.new-tag { background: #e4f5eb; color: #3d9563; padding: 5px 8px; border-radius: 99px; font-size: 9px; font-weight: 800; }
+.jr-tag { background: #fde7e7; color: #b84a4a; padding: 5px 8px; border-radius: 99px; font-size: 9px; font-weight: 800; }
+.story h3 { margin: 10px 0 6px; font-size: 16px; line-height: 1.55; }
+.story-body > p { color: #5f6e7c; font-size: 13px; line-height: 1.75; margin: 0; }
+.quote { background: #fffaf0; border-left: 3px solid #e1bd65; padding: 9px 12px; margin-top: 10px; color: #806d48; font-size: 12px; }
+.story-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; }
+.story-foot a { color: var(--blue); font-size: 12px; font-weight: 800; text-decoration: none; }
+.bookmark {
+  border: 1px solid #c7d8e6; background: #fff; border-radius: 8px;
+  padding: 7px 10px; font-size: 11px; font-weight: 700; color: #617589;
+}
+.bookmark.saved { background: var(--cream); color: #9a6a16; border-color: #e1bd65; }
+.update-btn {
+  margin-top: 12px; width: 100%; padding: 10px;
+  background: #2f6f9f; color: white; border: none; border-radius: 10px;
+  font-weight: 800; font-size: 13px; cursor: pointer;
+}
+.update-btn:disabled { background: #9bb8cc; cursor: not-allowed; }
+.status-msg { font-size: 11px; color: #8c7951; margin-top: 8px; min-height: 1.2em; }
+@media (max-width: 820px) {
+  .layout { display: block; padding: 24px 16px; }
+  .sidebar { position: static; }
+  .story { grid-template-columns: 1fr; gap: 10px; }
+  .story-date { border-right: 0; border-bottom: 1px solid #e5edf2; padding: 0 0 9px; }
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-mark"></div>
+    <div>
+      <div class="brand-name">TJ DATA</div>
+      <div class="brand-sub">Travis Japan / 松田元太 archive</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted)">
+    <span style="width:8px;height:8px;background:#4eaa75;border-radius:50%"></span>
+    <button id="savedBtn" style="border:1px solid #c5d6e4;background:#f7fbfe;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;color:var(--blue-dark)">保存済み</button>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="eyebrow">DAILY OBSERVATORY</div>
+    <h1>今日の観測を、<br>あとから辿れる形で。</h1>
+    <p style="color:#5d6c7b;font-size:13px;line-height:1.8;margin:0 0 22px">式発表、本人記事、発言、写真、動画。二つのキーワードを軸に、情報入口を毎日アーカイブします。Jr.時代の記録もできるだけ残しています。</p>
+    <div class="collection-card">
+      <span class="card-label">TODAY / 2026.12.30</span>
+      <strong>新規追加 <b id="newCount">0</b> 件</strong>
+      <div style="display:flex;align-items:end;gap:4px;height:28px;margin:10px 0 3px">
+        <i style="background:#e1bd65;width:12px;height:12px;display:block;border-radius:3px 3px 0 0"></i>
+        <i style="background:#e1bd65;width:12px;height:18px;display:block;border-radius:3px 3px 0 0"></i>
+        <i style="background:#bd8830;width:12px;height:24px;display:block;border-radius:3px 3px 0 0"></i>
+        <i style="background:#e1bd65;width:12px;height:16px;display:block;border-radius:3px 3px 0 0"></i>
+        <i style="background:#e1bd65;width:12px;height:22px;display:block;border-radius:3px 3px 0 0"></i>
+      </div>
+      <small style="color:#8c7951;font-size:10px" id="lastUpdate">最終収集 未実施 / 更新履歴：シードデータ（Jr.時代強化）</small>
+      <button id="updateBtn" class="update-btn">更新する（RSSから探す）</button>
+      <div class="status-msg" id="statusMsg"></div>
+    </div>
+    <div class="side-note">
+      <strong style="font-size:11px">収集ポリシー</strong>
+      <p style="margin:5px 0 0;font-size:11px;line-height:1.65">本文や写真は転載せず、短い要約と元記事へのリンクを掲載します。更新ボタンは公開RSSのみを参照します。古い記事は手動で確認したものが中心です。</p>
+    </div>
+  </aside>
+
+  <main class="feed-area">
+    <div class="feed-head">
+      <div>
+        <div class="kicker">LIVE ARCHIVE <span style="color:#4eaa75;font-size:15px">●</span></div>
+        <h2>すべての記録</h2>
+        <p class="result-copy"><b id="count">0</b> 件の記録 <span>·</span> 新しい順</p>
+      </div>
+      <div class="search-box">
+        <span>🔍</span>
+        <input id="search" placeholder="キーワードでAND検索">
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="active" data-type="all">すべて</button>
+      <button data-type="article">記事</button>
+      <button data-type="photo">写真</button>
+      <button data-type="video">動画</button>
+    </div>
+    <div id="feed" style="margin-top:14px"></div>
+    <footer style="color:#91a0ad;font-size:10px;padding:22px 3px;display:flex;justify-content:space-between">
+      <span id="showing">Showing 0 of 0 records</span>
+      <span>© TJ DATA / source links only</span>
+    </footer>
+  </main>
+</div>
+
+<script>
+const SEED = [
+  // 最近のもの
+  {
+    id: "kawakon",
+    title: "Travis Japanが明かす『カウコン』裏側やお年玉事情｜元太推し曲で世界にアピール",
+    url: "https://natalie.mu/music/news/example",
+    date: "2026.12.30",
+    time: "07:00",
+    source: "音楽ナタリー",
+    kind: "photo",
+    subject: "両方",
+    summary: "Netflix『朝のSTARTO』第13回の配信内容を紹介。Travis Japanのカウコンの思い出、松田元太が19歳当時に『もっとかわいがってほしい』とメンバーに訴えた場面、世界配信に向けた“元太推し曲”への意気込み、お年玉事情を扱う。",
+    quote: "もっとかわいがってほしい",
+    new: true
+  },
+  {
+    id: "real-sound",
+    title: "『発表！今年イチバン聴いた歌』タイムテーブル公開｜松田元太・松倉海斗SPコラボ",
+    url: "#",
+    date: "2026.12.28",
+    time: "11:34",
+    source: "リアルサウンド",
+    kind: "photo",
+    subject: "両方",
+    summary: "12月28日放送の音楽特番のタイムテーブルと、Travis Japanのマイケル・ジャクソン企画、増田貴久・松田元太・松倉海斗による『真夏の果実』カバーを紹介。",
+    quote: "『真夏の果実』をカバーする。",
+    new: true
+  },
+  {
+    id: "maquia",
+    title: "松田元太『MAQUIA』特別版表紙・6ページ写真とインタビュー",
+    url: "https://maquia.hpplus.jp/life/matome/103059/",
+    date: "2025.01.10",
+    time: "00:00",
+    source: "MAQUIA",
+    kind: "photo",
+    subject: "松田元太",
+    summary: "2024年11月21日発売『MAQUIA』1月号特別版の初表紙と6ページ掲載を紹介。2020年7月号で“セクシー担当”として初登場以来約4年ぶりの表紙。",
+    quote: "人生は1回きり！"
+  },
+  {
+    id: "nikkei-2024",
+    title: "松田元太「僕らのパフォーマンスにかける思いは絶対に負けない」",
+    url: "https://xtrend.nikkei.com/atcl/contents/18/00581/00099/",
+    date: "2024.09.25",
+    time: "00:00",
+    source: "日経エンタテインメント！",
+    kind: "article",
+    subject: "松田元太",
+    summary: "2017年秋のTravis Japan加入の経緯、加入前の6年間を「キラキラした光を浴びることがほとんどない日々」と振り返るインタビュー。パフォーマンスへの思いを語る。",
+    quote: "できることは全力で担うと心に決めました。"
+  },
+
+  // Jr.時代〜デビュー前（重点）
+  {
+    id: "jisin-2015",
+    title: "気になるジャニーズJr.インタビュー　松田元太編",
+    url: "https://jisin.jp/entertainment/entertainment-news/1594705/",
+    date: "2015.07.02",
+    time: "06:00",
+    source: "女性自身",
+    kind: "article",
+    subject: "松田元太",
+    summary: "16歳当時のインタビュー。Sexy松としての活動、人見知りしない性格、5年後・10年後の目標、母親との関係、クリエ前のカラオケエピソードなどを語る。",
+    quote: "僕は全然人見知りをしないおバカさんです(笑)。",
+    era: "jr"
+  },
+  {
+    id: "sexy-matsu-2014",
+    title: "Sexy Zoneの弟分ユニット「Sexy松」結成発表",
+    url: "https://ja.wikipedia.org/wiki/%E6%9D%BE%E7%94%B0%E5%85%83%E5%A4%AA",
+    date: "2014.05.05",
+    time: "00:00",
+    source: "Wikipedia / 報道まとめ",
+    kind: "article",
+    subject: "松田元太",
+    summary: "Sexy Zoneの弟分ユニットとして「Sexy松（ショウ）」が発表。メンバーは松島聡・松倉海斗・松田元太。夏にEXシアターでSexy Boyzと単独公演を行う。",
+    quote: "松が付く姓の3人によるユニット。",
+    era: "jr"
+  },
+  {
+    id: "entry-2011",
+    title: "松田元太、ジャニーズ事務所に入所",
+    url: "https://ja.wikipedia.org/wiki/%E6%9D%BE%E7%94%B0%E5%85%83%E5%A4%AA",
+    date: "2011.02.10",
+    time: "00:00",
+    source: "Wikipedia",
+    kind: "article",
+    subject: "松田元太",
+    summary: "小学4年生の時に母親にHey! Say! JUMPのコンサートに連れて行ってもらい、山田涼介を見て入所を決意。2011年2月10日にジャニーズJr.として活動を開始。",
+    quote: "入所日：2011年2月10日",
+    era: "jr"
+  },
+  {
+    id: "summary-2012",
+    title: "Johnny's Dome Theatre 〜SUMMARY〜 出演",
+    url: "https://ja.wikipedia.org/wiki/%E6%9D%BE%E7%94%B0%E5%85%83%E5%A4%AA",
+    date: "2012.09.08",
+    time: "00:00",
+    source: "Wikipedia / 公演記録",
+    kind: "article",
+    subject: "松田元太",
+    summary: "2012年9月8日・9日、TOKYO DOME CITY HALLで開催された『Johnny's Dome Theatre 〜SUMMARY〜』に出演。松松（松田元太・松倉海斗）のシンメとしての原点の一つとされる公演。",
+    era: "jr"
+  },
+  {
+    id: "gacha-2015",
+    title: "ドラマ『お兄ちゃん、ガチャ』第8話出演",
+    url: "https://mdpr.jp/model/detail/4500",
+    date: "2015.03.01",
+    time: "00:00",
+    source: "モデルプレス / 出演情報",
+    kind: "article",
+    subject: "松田元太",
+    summary: "日本テレビ系ドラマ『お兄ちゃん、ガチャ』第8話のメインゲスト役で俳優デビュー。ネガ役を演じる。",
+    era: "jr"
+  },
+  {
+    id: "tj-join-2017",
+    title: "Travis Japanに加入",
+    url: "https://ja.wikipedia.org/wiki/%E6%9D%BE%E7%94%B0%E5%85%83%E5%A4%AA",
+    date: "2017.11.19",
+    time: "00:00",
+    source: "Wikipedia",
+    kind: "article",
+    subject: "両方",
+    summary: "2017年11月19日、『お台場 踊り場 土日の遊び場』の公演にてTravis Japanへの加入が発表。松倉海斗とともに加入し、現在の7人体制のきっかけとなる。",
+    quote: "新しい家族が増えて、新しい名字をもらえた感覚でした。",
+    era: "jr"
+  },
+  {
+    id: "winkup-2012",
+    title: "WiNK UP 2012年12月号｜Travis Japanと松田元太の掲載",
+    url: "#",
+    date: "2012.12.01",
+    time: "00:00",
+    source: "WiNK UP / ワニブックス",
+    kind: "photo",
+    subject: "両方",
+    summary: "2012年12月号の公式バックナンバー。Travis Japanの掲載に加え、栗田恵・谷村龍一・松倉海斗・松田元太の写真&企画を確認。",
+    era: "jr"
+  },
+  {
+    id: "myojo-jr-award",
+    title: "Myojo Jr.大賞「恋人にしたい」部門関連",
+    url: "#",
+    date: "2021.03.22",
+    time: "00:00",
+    source: "Myojo",
+    kind: "photo",
+    subject: "松田元太",
+    summary: "ちっこいMyojo5月号ウラ表紙にJr.大賞“恋人にしたい部門”2位の松田元太がソロで登場。後に同部門で栄冠を獲得。",
+    era: "jr"
+  },
+  {
+    id: "ray-2021",
+    title: "【Travis Japan・松田元太】に質問♡ 事務所で一番仲がいいのはメンバーの…？",
+    url: "https://ray-web.jp/149292",
+    date: "2021.11.29",
+    time: "00:00",
+    source: "Ray",
+    kind: "article",
+    subject: "松田元太",
+    summary: "300問以上の質問企画。ジャニーズに入っていなかったら何をしていたか、一番仲がいいのは誰か、最年少として気をつけていることなどを答える。",
+    quote: "松倉海斗。",
+    era: "jr"
+  },
+  {
+    id: "with-2022",
+    title: "祝・メジャーデビュー決定！【Travis Japan】インタビューをプレイバック",
+    url: "https://with.kodansha.co.jp/article/interview-travisjapan",
+    date: "2022.12.23",
+    time: "00:00",
+    source: "with digital",
+    kind: "article",
+    subject: "両方",
+    summary: "デビュー発表を記念し、渡米前に登場した2022年4月号のインタビューをプレイバック。仲間との絆やパフォーマンスへの想いを語る。",
+    era: "jr"
+  },
+  {
+    id: "oricon-2022",
+    title: "Travis Japan松田元太、映画初主演作へのピュアな情熱",
+    url: "https://www.oricon.co.jp/news/2223852/full/",
+    date: "2022.02.09",
+    time: "00:00",
+    source: "オリコンニュース",
+    kind: "article",
+    subject: "松田元太",
+    summary: "映画『君が落とした青空』で初主演。福本莉子とのW主演について、プレッシャーや現場での思いを語る。",
+    quote: "もっと頑張らないと",
+    era: "jr"
+  }
+];
+
+let data = SEED.map(d => ({ ...d, saved: false }));
+let currentType = "all";
+
+function render() {
+  const q = document.getElementById("search").value.toLowerCase();
+  let list = data.filter(d => {
+    if (currentType !== "all" && d.kind !== currentType) return false;
+    if (q && !(d.title + (d.summary||"") + d.source).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  list.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  document.getElementById("count").textContent = list.length;
+  document.getElementById("showing").textContent = `Showing ${list.length} of ${data.length} records`;
+  document.getElementById("newCount").textContent = list.filter(d => d.new).length;
+  document.getElementById("feed").innerHTML = list.map(d => `
+    <article class="story">
+      <div class="story-date">${d.date || ""}<small>${d.time || ""}</small></div>
+      <div class="story-body">
+        <div class="story-meta">
+          <span class="type-tag ${d.kind || "article"}">${d.kind === "photo" ? "写真" : d.kind === "video" ? "動画" : "記事"}</span>
+          <span>${d.source || ""}</span>
+          <span class="subject-tag">${d.subject || "両方"}</span>
+          ${d.era === "jr" ? '<span class="jr-tag">Jr.時代</span>' : ''}
+          ${d.new ? '<span class="new-tag">NEW</span>' : ''}
+        </div>
+        <h3>${d.title}</h3>
+        <p>${d.summary || ""}</p>
+        ${d.quote ? `<div class="quote">“${d.quote}”</div>` : ''}
+        <div class="story-foot">
+          <a href="${d.url}" target="_blank" rel="noopener">元記事を開く ↗</a>
+          <button class="bookmark ${d.saved ? 'saved' : ''}" data-id="${d.id}">${d.saved ? '保存済み' : '保存'}</button>
+        </div>
+      </div>
+    </article>
+  `).join("") || "<div style='text-align:center;padding:60px;color:#728394'>該当する記録がありません</div>";
+
+  document.querySelectorAll(".bookmark").forEach(b => {
+    b.onclick = () => {
+      const item = data.find(x => x.id === b.dataset.id);
+      if (item) {
+        item.saved = !item.saved;
+        render();
+      }
+    };
+  });
+}
+
+// 更新ボタン
+document.getElementById("updateBtn").onclick = async function() {
+  const btn = this;
+  const status = document.getElementById("statusMsg");
+  const lastUpdate = document.getElementById("lastUpdate");
+  btn.disabled = true;
+  status.textContent = "RSSを確認しています…";
+
+  const queries = ["Travis Japan", "松田元太"];
+  const proxy = "https://api.allorigins.win/raw?url=";
+  let added = 0;
+
+  for (const q of queries) {
+    try {
+      const rssUrl = `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=ja&gl=JP&ceid=JP:ja`;
+      const res = await fetch(proxy + encodeURIComponent(rssUrl));
+      if (!res.ok) continue;
+      const text = await res.text();
+      const parser = new DOMParser();
+      const xml = parser.parseFromString(text, "text/xml");
+      const items = xml.querySelectorAll("item");
+
+      items.forEach((item, idx) => {
+        if (idx > 4) return;
+        const title = item.querySelector("title")?.textContent || "";
+        const link = item.querySelector("link")?.textContent || "";
+        const pubDate = item.querySelector("pubDate")?.textContent || "";
+        const desc = item.querySelector("description")?.textContent || "";
+
+        if (!title || !link) return;
+        if (data.some(d => d.url === link || d.title === title)) return;
+
+        let dateStr = "2026.12.30";
+        if (pubDate) {
+          const d = new Date(pubDate);
+          if (!isNaN(d)) {
+            dateStr = d.getFullYear() + "." + String(d.getMonth()+1).padStart(2,"0") + "." + String(d.getDate()).padStart(2,"0");
+          }
+        }
+
+        data.unshift({
+          id: "rss-" + Date.now() + "-" + Math.random().toString(36).slice(2,7),
+          title: title,
+          url: link,
+          date: dateStr,
+          time: "",
+          source: "Google News",
+          kind: "article",
+          subject: "両方",
+          summary: desc.replace(/<[^>]+>/g, "").slice(0, 140) + "…",
+          new: true,
+          saved: false
+        });
+        added++;
+      });
+    } catch (e) {
+      console.warn("RSS fetch failed for", q, e);
+    }
+  }
+
+  btn.disabled = false;
+  if (added > 0) {
+    status.textContent = `${added}件を追加しました`;
+    lastUpdate.textContent = "最終収集 " + new Date().toLocaleTimeString("ja-JP", {hour:"2-digit", minute:"2-digit"}) + " / RSSから追加";
+  } else {
+    status.textContent = "新しい情報は見つかりませんでした（CORS制限などで取得できない場合があります）";
+  }
+  render();
+};
+
+document.getElementById("search").oninput = render;
+document.querySelectorAll(".tabs button").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentType = btn.dataset.type;
+    render();
+  };
+});
+
+render();
+</script>
+</body>
+</html>
